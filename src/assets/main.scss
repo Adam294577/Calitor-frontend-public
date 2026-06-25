@@ -1,0 +1,269 @@
+@import url('./_variable.scss');
+
+// 全域字體放大約 25% — 公司反映原 14px 太小,瀏覽器放大 125% 會跑版
+:root {
+  --el-font-size-extra-large: 25px;
+  --el-font-size-large: 22px;
+  --el-font-size-medium: 20px;
+  --el-font-size-base: 17px;
+  --el-font-size-small: 16px;
+  --el-font-size-extra-small: 15px;
+
+  // === Calitor 列表/明細字級統一變數 ===
+  // 改這幾個值就能一次調整全站列表/明細(自訂 HTML 表格、CRUD dialog 表單)字體
+  // 各頁面自訂 table/form 都應該用這些變數,不要再寫死 px
+  --calitor-list-font-size: 18px; // 列表表格字(.os-table / .ar-table / .inv-table / .sales-table / .detail-table)
+  --calitor-list-font-weight: 600; // 列表表格字粗
+  --calitor-form-label-size: 19px; // 明細 dialog form label
+  --calitor-form-input-size: 19px; // 明細 dialog input/placeholder
+  --calitor-form-span-size: 20px; // 明細 dialog form-item__content span(顯示用)
+  --calitor-tag-size: 15px; // radio/checkbox 標籤(應稅/含稅/出貨/退貨…)、el-tag 標籤
+  --calitor-page-title-size: 21px; // 頁面 h2 標題(.page-title)
+  --calitor-filter-label-size: 17px; // filter 區小標題(.filter-label)
+  --calitor-section-title-size: 19px; // dialog 區段標題(.section-title)
+}
+
+// 報表頁通用元素(.page-title / .filter-label) — 各頁直接套用,改 :root 變數即可全站動
+.page-title {
+  font-size: var(--calitor-page-title-size);
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+.filter-label {
+  font-size: var(--calitor-filter-label-size);
+  color: #666;
+  margin-bottom: 4px;
+}
+
+// 表頭標題不換行(避免 18px 字體下「對帳品牌」「交易方式」斷行)
+.el-table th .cell {
+  white-space: nowrap;
+}
+
+// 強制 input 內容字體 == placeholder == base
+// Element Plus 的 .el-input--large/--default/--small 會在父層 hardcode 不同的 font-size,
+// 導致 .el-input__inner (inherit) 比 placeholder/sibling label 小;這裡統一鎖到 --el-font-size-base
+.el-input,
+.el-input--large,
+.el-input--default,
+.el-input--small,
+.el-input__inner,
+.el-input__inner::placeholder,
+.el-textarea,
+.el-textarea__inner,
+.el-textarea__inner::placeholder,
+.el-range-input,
+.el-range-input::placeholder,
+.el-select__placeholder,
+.el-select-v2__placeholder {
+  font-size: var(--el-font-size-base);
+}
+
+// el-select 的 .el-select__wrapper 也 hardcode 14px (default/large) / 12px (small),
+// 導致 filterable 搜尋字 (.el-select__input 用 font-size: inherit) 比下拉選項小,用 !important 蓋掉
+.el-select__wrapper,
+.el-select__input,
+.el-select-v2__wrapper {
+  font-size: var(--el-font-size-base) !important;
+}
+
+// radio / checkbox / tag 文字統一用 --calitor-tag-size
+// Element Plus 是 .el-radio.el-radio--small .el-radio__label hardcode 12px (specificity 3),
+// el-tag 是 --el-tag-font-size: 12px;這裡用 !important 統一打掉
+.el-radio__label,
+.el-checkbox__label,
+.el-radio-button__inner {
+  font-size: var(--calitor-tag-size) !important;
+}
+
+.el-tag {
+  --el-tag-font-size: var(--calitor-tag-size);
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Noto Sans TC', 'Segoe UI', Roboto, ui-sans-serif, system-ui, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+html {
+  font-size: 17px;
+
+  @media (width <= 1024px) {
+    font-size: 16px;
+  }
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+button {
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.user-select-none {
+  user-select: none;
+}
+
+*:focus {
+  outline: none !important;
+}
+
+a:any-link:focus-visible {
+  outline-offset: 0;
+}
+
+:focus-visible {
+  outline: -webkit-focus-ring-color auto 0;
+}
+
+.p-button-sm {
+  padding: unset;
+  padding-block: var(--p-button-padding-y);
+  padding-inline: var(--p-button-padding-x);
+}
+
+// CRUD 頁面共用樣式
+.el-button.btn-gray {
+  --el-button-bg-color: #f0f0f0;
+  --el-button-border-color: #d9d9d9;
+  --el-button-text-color: #333;
+  --el-button-hover-bg-color: #e0e0e0;
+  --el-button-hover-border-color: #ccc;
+  --el-button-hover-text-color: #222;
+}
+
+.el-button.btn-danger {
+  --el-button-bg-color: var(--el-color-danger);
+  --el-button-border-color: var(--el-color-danger);
+  --el-button-text-color: #fff;
+  --el-button-hover-bg-color: var(--el-color-danger-light-3);
+  --el-button-hover-border-color: var(--el-color-danger-light-3);
+  --el-button-hover-text-color: #fff;
+}
+
+.el-button.btn-warning {
+  --el-button-bg-color: var(--el-color-warning);
+  --el-button-border-color: var(--el-color-warning);
+  --el-button-text-color: #fff;
+  --el-button-hover-bg-color: var(--el-color-warning-light-3);
+  --el-button-hover-border-color: var(--el-color-warning-light-3);
+  --el-button-hover-text-color: #fff;
+}
+
+.section-title {
+  font-weight: 600;
+  font-size: var(--calitor-section-title-size);
+  color: #303133;
+  margin: 16px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.form-grid,
+.form-grid-3 {
+  display: grid;
+  gap: 0 16px;
+
+  :deep(.el-form-item) {
+    min-width: 0;
+  }
+
+  :deep(.el-select),
+  :deep(.el-input-number),
+  :deep(.el-input) {
+    width: 100%;
+  }
+}
+
+.form-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.form-grid-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+// 通用 CRUD Dialog 規範（大字、無外層 scroll、灰色不可關閉）
+html.crud-dialog-open,
+html.crud-dialog-open body,
+html.crud-dialog-open .el-overlay,
+html.crud-dialog-open .el-overlay-dialog {
+  overflow: hidden !important;
+}
+
+.el-dialog.crud-dialog {
+  width: 80vw !important;
+  max-width: 1200px;
+  margin-top: 1vh !important;
+  max-height: 98vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.el-dialog.crud-dialog .el-dialog__header {
+  padding: 8px 20px 4px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.el-dialog.crud-dialog .el-dialog__body {
+  padding: 6px 20px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.el-dialog.crud-dialog .el-dialog__footer {
+  padding: 4px 20px;
+  flex-shrink: 0;
+}
+
+.crud-dialog .el-form-item__label {
+  font-size: var(--calitor-form-label-size);
+  font-weight: 600;
+}
+
+.crud-dialog .el-form-item {
+  margin-bottom: 22px;
+}
+
+.crud-dialog .el-form-item__content span {
+  font-size: var(--calitor-form-span-size);
+  font-weight: 500;
+}
+
+// crud-dialog: input 內容 + placeholder + select/range placeholder 跟 label 對齊
+.crud-dialog .el-input__inner,
+.crud-dialog .el-input__inner::placeholder,
+.crud-dialog .el-textarea__inner,
+.crud-dialog .el-textarea__inner::placeholder,
+.crud-dialog .el-select .el-input__inner,
+.crud-dialog .el-input-number .el-input__inner,
+.crud-dialog .el-range-input,
+.crud-dialog .el-range-input::placeholder,
+.crud-dialog .el-select__placeholder,
+.crud-dialog .el-select-v2__placeholder {
+  font-size: var(--calitor-form-input-size);
+}
+
+// === 列表表格統一樣式(.calitor-list-table 或自訂 .os-table/.ar-table/.inv-table 等)
+// 用 :is() 一次匹配所有現有 class,改 :root 變數就全站同步
+:is(.os-table, .ar-table, .inv-table, .sales-table, .detail-table, .cs-table, .calitor-list-table) {
+  font-size: var(--calitor-list-font-size);
+  th,
+  td {
+    font-weight: var(--calitor-list-font-weight);
+  }
+}

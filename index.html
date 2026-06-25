@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
+    <meta http-equiv="Content-Language" content="zh-Hant" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>佳立特後台管理系統</title>
+    <style>
+      body { margin: 0; background: #fff; }
+      #boot-loader {
+        position: fixed; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+        background: #fff; color: #6366f1;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 25px; font-weight: 700; letter-spacing: 2px;
+      }
+      #boot-loader .err-action {
+        display: inline-block; margin-top: 16px; padding: 8px 24px;
+        border: 1px solid #6366f1; background: #6366f1; color: #fff;
+        border-radius: 6px; cursor: pointer; font-size: 14px;
+        letter-spacing: normal; font-weight: 400;
+      }
+      #boot-loader .err-text {
+        font-size: 14px; font-weight: 400; letter-spacing: normal; color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="boot-loader">CALITOR</div>
+    </div>
+    <script>
+      // Vue 掛載時會清掉 #app 內容；若 8 秒後仍未清 → JS 載入永久失敗 → 給使用者重新整理出口
+      setTimeout(function () {
+        var el = document.getElementById('boot-loader')
+        if (el && el.parentElement && el.parentElement.id === 'app') {
+          el.innerHTML =
+            '<div style="text-align:center">' +
+              '<div class="err-text">載入失敗，請重新整理</div>' +
+              '<button class="err-action" onclick="location.reload()">重新整理</button>' +
+            '</div>'
+        }
+      }, 8000)
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

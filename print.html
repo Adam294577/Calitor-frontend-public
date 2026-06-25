@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo List - Print Test</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+    body {
+      font-family: "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .page {
+      page-break-after: always;
+      padding: 20px;
+    }
+    .page:last-child {
+      page-break-after: avoid;
+    }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 22px;
+      flex: 1;
+      text-align: center;
+    }
+    .page-number {
+      font-size: 14px;
+      color: #666;
+      white-space: nowrap;
+      min-width: 40px;
+      text-align: right;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #999;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: #f0f0f0;
+      font-weight: bold;
+    }
+    tr:nth-child(even) {
+      background: #fafafa;
+    }
+    .status-done { color: green; font-weight: bold; }
+    .status-pending { color: orange; }
+    .status-todo { color: #999; }
+    .priority-high { color: red; font-weight: bold; }
+    .priority-medium { color: #e6a800; }
+    .priority-low { color: #888; }
+
+    @media screen {
+      .page { max-width: 210mm; margin: 10px auto; box-shadow: 0 0 8px rgba(0,0,0,.15); }
+    }
+  </style>
+</head>
+<body>
+  <!-- 原始資料表（JS 會讀取後拆頁） -->
+  <table id="source" style="display:none">
+    <tbody>
+      <tr><td>1</td><td>完成首頁 UI 設計稿</td><td>小明</td><td class="priority-high">高</td><td class="status-done">已完成</td><td>2026-04-10</td><td>已交付設計團隊審核</td></tr>
+      <tr><td>2</td><td>建立使用者登入 API</td><td>阿華</td><td class="priority-high">高</td><td class="status-done">已完成</td><td>2026-04-12</td><td>含 JWT 驗證</td></tr>
+      <tr><td>3</td><td>串接第三方金流系統</td><td>小美</td><td class="priority-high">高</td><td class="status-pending">進行中</td><td>2026-04-20</td><td>使用綠界 ECPay</td></tr>
+      <tr><td>4</td><td>撰寫單元測試 - 購物車模組</td><td>阿華</td><td class="priority-medium">中</td><td class="status-pending">進行中</td><td>2026-04-18</td><td>覆蓋率需達 80%</td></tr>
+      <tr><td>5</td><td>設計商品列表頁 RWD</td><td>小明</td><td class="priority-medium">中</td><td class="status-todo">待處理</td><td>2026-04-22</td><td>手機版優先</td></tr>
+      <tr><td>6</td><td>建立訂單管理後台</td><td>小美</td><td class="priority-high">高</td><td class="status-todo">待處理</td><td>2026-04-25</td><td>包含篩選與匯出功能</td></tr>
+      <tr><td>7</td><td>優化圖片載入速度</td><td>阿華</td><td class="priority-low">低</td><td class="status-todo">待處理</td><td>2026-04-30</td><td>導入 lazy loading</td></tr>
+      <tr><td>8</td><td>設定 CI/CD 自動部署</td><td>小明</td><td class="priority-medium">中</td><td class="status-done">已完成</td><td>2026-04-08</td><td>GitHub Actions</td></tr>
+      <tr><td>9</td><td>資料庫效能調校</td><td>阿華</td><td class="priority-medium">中</td><td class="status-pending">進行中</td><td>2026-04-19</td><td>加 index、調整 query</td></tr>
+      <tr><td>10</td><td>客戶回饋問卷設計</td><td>小美</td><td class="priority-low">低</td><td class="status-todo">待處理</td><td>2026-05-01</td><td>Google Form</td></tr>
+      <tr><td>11</td><td>多語系支援 (i18n)</td><td>小明</td><td class="priority-medium">中</td><td class="status-todo">待處理</td><td>2026-05-05</td><td>中英日三語</td></tr>
+      <tr><td>12</td><td>撰寫 API 文件</td><td>阿華</td><td class="priority-medium">中</td><td class="status-pending">進行中</td><td>2026-04-23</td><td>使用 Swagger</td></tr>
+      <tr><td>13</td><td>建立商品分類管理功能</td><td>小美</td><td class="priority-high">高</td><td class="status-done">已完成</td><td>2026-04-11</td><td>含五層分類架構</td></tr>
+      <tr><td>14</td><td>Email 通知系統開發</td><td>阿華</td><td class="priority-medium">中</td><td class="status-todo">待處理</td><td>2026-04-28</td><td>訂單成立/出貨通知</td></tr>
+      <tr><td>15</td><td>前端效能監控導入</td><td>小明</td><td class="priority-low">低</td><td class="status-todo">待處理</td><td>2026-05-10</td><td>Sentry 或 LogRocket</td></tr>
+      <tr><td>16</td><td>會員等級制度設計</td><td>小美</td><td class="priority-medium">中</td><td class="status-pending">進行中</td><td>2026-04-26</td><td>銅銀金白金四級</td></tr>
+      <tr><td>17</td><td>庫存管理系統建立</td><td>阿華</td><td class="priority-high">高</td><td class="status-todo">待處理</td><td>2026-04-30</td><td>含安全庫存警示</td></tr>
+      <tr><td>18</td><td>SEO 基礎設定</td><td>小明</td><td class="priority-low">低</td><td class="status-todo">待處理</td><td>2026-05-08</td><td>meta、sitemap、og tag</td></tr>
+      <tr><td>19</td><td>退換貨流程開發</td><td>小美</td><td class="priority-high">高</td><td class="status-todo">待處理</td><td>2026-05-02</td><td>需整合物流 API</td></tr>
+      <tr><td>20</td><td>後台權限管理系統</td><td>阿華</td><td class="priority-high">高</td><td class="status-pending">進行中</td><td>2026-04-24</td><td>RBAC 模式</td></tr>
+      <tr><td>21</td><td>商品搜尋功能優化</td><td>小明</td><td class="priority-medium">中</td><td class="status-todo">待處理</td><td>2026-05-06</td><td>模糊搜尋 + 篩選器</td></tr>
+      <tr><td>22</td><td>報表匯出功能 (Excel)</td><td>小美</td><td class="priority-medium">中</td><td class="status-todo">待處理</td><td>2026-05-03</td><td>銷售報表、庫存報表</td></tr>
+      <tr><td>23</td><td>購物車持久化機制</td><td>阿華</td><td class="priority-medium">中</td><td class="status-done">已完成</td><td>2026-04-14</td><td>登入後自動合併</td></tr>
+      <tr><td>24</td><td>促銷活動模組設計</td><td>小明</td><td class="priority-high">高</td><td class="status-todo">待處理</td><td>2026-05-10</td><td>折扣碼 + 滿額折</td></tr>
+      <tr><td>25</td><td>商品圖片上傳與裁切</td><td>小美</td><td class="priority-medium">中</td><td class="status-done">已完成</td><td>2026-04-13</td><td>MinIO + 前端裁切</td></tr>
+      <tr><td>26</td><td>系統日誌記錄機制</td><td>阿華</td><td class="priority-low">低</td><td class="status-pending">進行中</td><td>2026-05-01</td><td>操作紀錄追蹤</td></tr>
+      <tr><td>27</td><td>物流追蹤狀態串接</td><td>小明</td><td class="priority-medium">中</td><td class="status-todo">待處理</td><td>2026-05-12</td><td>黑貓 + 7-11 交貨便</td></tr>
+      <tr><td>28</td><td>Dashboard 儀表板開發</td><td>小美</td><td class="priority-medium">中</td><td class="status-todo">待處理</td><td>2026-05-08</td><td>銷售/訂單/流量圖表</td></tr>
+      <tr><td>29</td><td>密碼重設功能</td><td>阿華</td><td class="priority-high">高</td><td class="status-done">已完成</td><td>2026-04-09</td><td>Email 驗證碼方式</td></tr>
+      <tr><td>30</td><td>商品評價系統</td><td>小明</td><td class="priority-low">低</td><td class="status-todo">待處理</td><td>2026-05-15</td><td>含星等 + 文字評論</td></tr>
+      <tr><td>31</td><td>供應商管理介面</td><td>小美</td><td class="priority-medium">中</td><td class="status-pending">進行中</td><td>2026-04-27</td><td>含聯絡資訊與合約</td></tr>
+      <tr><td>32</td><td>前端表單驗證統一</td><td>阿華</td><td class="priority-low">低</td><td class="status-todo">待處理</td><td>2026-05-06</td><td>VeeValidate + Zod</td></tr>
+      <tr><td>33</td><td>批次匯入商品功能</td><td>小明</td><td class="priority-medium">中</td><td class="status-todo">待處理</td><td>2026-05-09</td><td>Excel 範本下載+上傳</td></tr>
+      <tr><td>34</td><td>系統通知中心</td><td>小美</td><td class="priority-medium">中</td><td class="status-todo">待處理</td><td>2026-05-11</td><td>站內訊息 + 鈴鐺提示</td></tr>
+      <tr><td>35</td><td>壓力測試與效能報告</td><td>阿華</td><td class="priority-low">低</td><td class="status-todo">待處理</td><td>2026-05-15</td><td>k6 load testing</td></tr>
+      <tr><td>36</td><td>客服聊天室功能規劃</td><td>小明</td><td class="priority-low">低</td><td class="status-todo">待處理</td><td>2026-05-20</td><td>WebSocket 即時通訊</td></tr>
+      <tr><td>37</td><td>Google Analytics 埋點</td><td>小美</td><td class="priority-medium">中</td><td class="status-todo">待處理</td><td>2026-05-07</td><td>GA4 + GTM</td></tr>
+      <tr><td>38</td><td>商品收藏清單功能</td><td>阿華</td><td class="priority-low">低</td><td class="status-todo">待處理</td><td>2026-05-13</td><td>登入後可收藏</td></tr>
+      <tr><td>39</td><td>系統備份與還原機制</td><td>小明</td><td class="priority-high">高</td><td class="status-pending">進行中</td><td>2026-04-29</td><td>DB + 檔案每日備份</td></tr>
+      <tr><td>40</td><td>上線前安全性檢測</td><td>小美</td><td class="priority-high">高</td><td class="status-todo">待處理</td><td>2026-05-18</td><td>OWASP 掃描 + 滲透測試</td></tr>
+    </tbody>
+  </table>
+
+  <div id="pages"></div>
+
+  <script>
+    const ROWS_PER_PAGE = 15;
+    const rows = Array.from(document.querySelectorAll('#source tbody tr'));
+    const totalPages = Math.ceil(rows.length / ROWS_PER_PAGE);
+    const container = document.getElementById('pages');
+
+    for (let p = 0; p < totalPages; p++) {
+      const pageRows = rows.slice(p * ROWS_PER_PAGE, (p + 1) * ROWS_PER_PAGE);
+
+      const page = document.createElement('div');
+      page.className = 'page';
+
+      // 標題 + 頁碼
+      page.innerHTML = `
+        <div class="page-header">
+          <span style="min-width:40px"></span>
+          <h1>2026 Q2 待辦事項清單</h1>
+          <span class="page-number">${p + 1}/${totalPages}</span>
+        </div>
+      `;
+
+      // 表格
+      const table = document.createElement('table');
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>任務名稱</th>
+            <th>負責人</th>
+            <th>優先度</th>
+            <th>狀態</th>
+            <th>截止日期</th>
+            <th>備註</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      `;
+      const tbody = table.querySelector('tbody');
+      pageRows.forEach(row => tbody.appendChild(row.cloneNode(true)));
+
+      page.appendChild(table);
+      container.appendChild(page);
+    }
+  </script>
+</body>
+</html>

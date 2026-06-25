@@ -1,0 +1,9 @@
+node_modules
+src/auto-components.ts
+src/auto-imports.ts
+.env
+.env.development
+.env.production
+.env.staging
+.env*.local
+dist
